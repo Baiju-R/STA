@@ -1,0 +1,75 @@
+index.html: 
+ 
+<!DOCTYPE html>  
+<html>  
+<head>  
+    <title>Javascript Login Form Validation</title>  
+      
+    <!-- Include CSS File Here -->  
+    <link rel="stylesheet" href="form-style.css" />  
+      
+    <!-- Include JS File Here -->  
+    <script src="login.js"></script>  
+</head>  
+<body>  
+    <div class="container">  
+        <div class="main">  
+            <h2>Javascript Login Form Validation</h2>  
+              
+            <form id="form_id" method="post" name="myform">  
+                <label>UserName:</label>  
+                <input type="text" name="username" id="username" />  
+                  
+                <label>Password:</label>  
+                <input type="password" name="password" id="password" />  
+                  
+                <input type="button" value="Login" id="submit" onclick="validate()" />  
+            </form>  
+              
+            <span>  
+                <b class="note">Note:</b> For this demo use the following username and password.  
+                <br />  
+                <b class="valid">UserName: Form<br />Password: 123</b>  
+            </span>  
+        </div>  
+    </div>  
+</body>  
+</html> 
+
+login.js: 
+var attempt = 3; // Variable to count number of attempts  
+  
+// Below function executes on click of login button  
+function validate() {  
+    var username = document.getElementById("username").value;  
+    var password = document.getElementById("password").value;  
+  
+    if (username === "Form" && password === "123") {  
+        alert("Login successfully");  
+        window.location = "success.html"; // Redirecting to another page  
+        return false;  
+    } else {  
+        attempt--; // Decrementing by one  
+        alert("You have left " + attempt + " attempt(s).");  
+  
+        // Disabling fields after 3 attempts  
+        if (attempt === 0) {  
+            document.getElementById("username").disabled = true;  
+            document.getElementById("password").disabled = true;  
+            document.getElementById("submit").disabled = true;  
+            return false;  
+        }  
+    }  
+} 
+ 
+Success.html: 
+
+<!DOCTYPE html>  
+<html>  
+<head>  
+    <title>Javascript Login Form Validation</title>  
+</head>  
+<body>  
+    <h2>Successful Login!</h2> 
+</body>  
+</html>
